@@ -1,0 +1,398 @@
+import React, { useState } from "react"; import { motion } from "framer-motion"; import { BookOpen, CheckCircle2, GraduationCap, Play, Star, Target, Users, Video, Wand2, Mail, Phone, MessageSquareText, ArrowRight, ChevronRight, ShieldCheck, } from "lucide-react"; import { Button } from "@/components/ui/button"; import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"; import { Input } from "@/components/ui/input"; import { Textarea } from "@/components/ui/textarea"; import { Accordion, AccordionContent, AccordionItem, AccordionTrigger, } from "@/components/ui/accordion";
+
+// ✅ Single-file, production-ready landing page for an online business training course. // TailwindCSS + shadcn/ui + framer-motion. Clean, modern, mobile-first. // Replace ALL caps placeholders (LOGO_TEXT, PHONE_NUMBER, WHATSAPP_NUMBER, BRAND_NAME, etc.) with your real data.
+
+const features = [ { icon: Target, title: "Biznes Modeli", desc: "Rəqəmsal satış hunisi və təklif dizaynı." }, { icon: Users, title: "Müştəri Cəlbi", desc: "Reklam + content + e‑mail avtomatizasiyası." }, { icon: BookOpen, title: "Satış Sistemləri", desc: "CRM, ölçmə və optimizasiya." }, { icon: ShieldCheck, title: "Mentorluq", desc: "Tapşırıqlar, feedback və yol xəritəsi." }, ];
+
+const courses = [ { title: "0-dan Online Biznes", badge: "Yeni", desc: "İdeyadan ilk satışa – 6 həftəlik intensiv proqram.", points: ["Niş seçimi", "Məhsul/paketləşdirmə", "Reklam startı", "Satış skriptləri"], cta: "Müraciət et", }, { title: "Reklam & Hunilər", badge: "Populyar", desc: "Meta/Google reklamları, lead magnet, webinar hunisi.", points: ["UTM ölçmələri", "Lead magnet", "Webinar texnikaları", "Retargeting"], cta: "Proqrama qoşul", }, { title: "Şəxsi Brend & Kontent", badge: "Tövsiyə", desc: "TikTok/Instagram üçün content strategiyası və AI ilə sürətləndirmə.", points: ["30 günlük plan", "Video ssenarilər", "Canlı yayımlar", "AI alətləri"], cta: "Başla", }, ];
+
+const faqs = [ { q: "Dərslər necə keçirilir?", a: "Zoom canlı dərslər + qeydiyyatlara çıxış. Tapşırıqlar və community dəstəyi." }, { q: "Ödəniş necədir?", a: "Tam ödəniş və ya 2 taksit. Qəbz və müqavilə təqdim olunur." }, { q: "Kimlər üçündür?", a: "0‑dan başlayanlar və ya satışlarını onlayn artırmaq istəyən sahibkarlar." }, { q: "Sertifikat varmı?", a: "Bəli, final layihəsini təqdim edənlər üçün elektron sertifikat." }, ];
+
+const stats = [ { label: "Məzun", value: "1,200+" }, { label: "Layihə", value: "350+" }, { label: "Məmnuniyyət", value: "4.9/5" }, ];
+
+const curriculum = [ { w: "1‑ci həftə", t: "Niş & təklif dizaynı" }, { w: "2‑ci həftə", t: "Landing page & copywriting" }, { w: "3‑cü həftə", t: "Reklam əsasları (Meta/Google)" }, { w: "4‑cü həftə", t: "Satış hunisi: lead → satış" }, { w: "5‑ci həftə", t: "Avtomatizasiya & analitika" }, { w: "6‑cı həftə", t: "Pitch day & sertifikat" }, ];
+
+const testimonials = [ { name: "Aysel R.", role: "E‑ticarət sahibi", quote: "3 həftəyə ilk 27 satışımı etdim. Copy və reklam hissəsi xüsusilə faydalı oldu!", }, { name: "Murad A.", role: "SMM freelancer", quote: "Hunilər və UTM təqiblə büdcəni 32% daha effektiv istifadə edirik.", }, { name: "Nərgiz M.", role: "Kurs müəllifi", quote: "Kontent planı + canlı mentorluk mənə ardıcıllıq qazandırdı.", }, ];
+
+export default function BiznesTrainingLanding() { const [email, setEmail] = useState(""); const [name, setName] = useState(""); const [phone, setPhone] = useState("");
+
+const handleSubmit = (e) => { e.preventDefault(); // Simple mailto fallback. Replace with your backend/API. const subject = encodeURIComponent("Kursa müraciət – BRAND_NAME"); const body = encodeURIComponent(Ad: ${name}\nTelefon: ${phone}\nEmail: ${email}\nMövzu: Kursla maraqlanıram.); window.location.href = mailto:EMAIL@DOMAIN?subject=${subject}&body=${body}; };
+
+return ( <div className="min-h-screen bg-gradient-to-b from-white via-slate-50 to-white text-slate-900"> {/* Nav */} <header className="sticky top-0 z-40 backdrop-blur bg-white/70 border-b border-slate-200/60"> <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between"> <div className="flex items-center gap-3"> <Wand2 className="h-6 w-6" /> <span className="font-semibold tracking-tight">LOGO_TEXT</span> </div> <nav className="hidden md:flex items-center gap-6 text-sm"> <a href="#news" className="hover:text-slate-700">Xəbərlər</a> <a href="#articles" className="hover:text-slate-700">Məqalələr</a> <a href="#services" className="hover:text-slate-700">Xidmətlər</a> <a href="#courses" className="hover:text-slate-700">Kurslar & Təlimlər</a> <a href="#about" className="hover:text-slate-700">Haqqımızda</a> <a href="#apply" className="hover:text-slate-700">Əlaqə</a> </nav> <div className="flex items-center gap-2"> <a
+href="https://wa.me/WHATSAPP_NUMBER"
+target="_blank"
+rel="noreferrer"
+> <Button className="rounded-2xl">WhatsApp</Button> </a> </div> </div> </header>
+
+{/* Hero */}
+  <section className="relative overflow-hidden">
+    <div className="absolute inset-0 -z-10 opacity-30 bg-[radial-gradient(circle_at_20%_20%,#a5b4fc,transparent_35%),radial-gradient(circle_at_80%_0%,#fbcfe8,transparent_30%),radial-gradient(circle_at_80%_80%,#99f6e4,transparent_30%)]" />
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24 grid md:grid-cols-2 gap-10 items-center">
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.6 }}
+        className="space-y-6"
+      >
+        <span className="inline-flex items-center gap-2 text-xs font-medium bg-slate-900 text-white px-3 py-1 rounded-full w-fit">
+          <Star className="h-3.5 w-3.5" /> Yeni qrup – yerlər məhduddur
+        </span>
+        <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold leading-tight">
+          Online biznesini <span className="bg-gradient-to-r from-indigo-600 to-fuchsia-500 bg-clip-text text-transparent">6 həftədə</span> qur və ilk satışını et
+        </h1>
+        <p className="text-slate-600 text-base md:text-lg max-w-xl">
+          Praktiki dərslər, real tapşırıqlar və mentor dəstəyi ilə – sıfırdan sistemli satışa keç.
+        </p>
+        <div className="flex flex-col sm:flex-row gap-3">
+          <a href="#apply"><Button size="lg" className="rounded-2xl">Pulsuz məsləhətləşmə <ChevronRight className="ml-1 h-4 w-4" /></Button></a>
+          <a href="#courses"><Button size="lg" variant="outline" className="rounded-2xl">Kurslara bax</Button></a>
+        </div>
+        <div className="flex gap-8 pt-4">
+          {stats.map((s) => (
+            <div key={s.label} className="">
+              <div className="text-2xl font-bold">{s.value}</div>
+              <div className="text-xs text-slate-500">{s.label}</div>
+            </div>
+          ))}
+        </div>
+      </motion.div>
+
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.7, delay: 0.1 }}
+      >
+        <Card className="rounded-3xl shadow-xl">
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2"><Video className="h-5 w-5" /> Demo dərs (3 dəq)</CardTitle>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            <div className="aspect-video rounded-2xl bg-slate-100 grid place-items-center">
+              <Button variant="outline" className="rounded-full h-14 w-14">
+                <Play className="h-6 w-6" />
+              </Button>
+            </div>
+            <div className="flex items-center gap-2 text-xs text-slate-500">
+              <ShieldCheck className="h-4 w-4" /> 7 gün geri‑ödəmə zəmanəti
+            </div>
+          </CardContent>
+        </Card>
+      </motion.div>
+    </div>
+  </section>
+
+  {/* Logos / social proof (optional) */}
+  <section className="py-8">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="text-center text-xs text-slate-500">Məzunlarımızın iş birliyi etdiyi brendlər</div>
+      <div className="mt-4 grid grid-cols-2 sm:grid-cols-4 md:grid-cols-6 gap-4 opacity-70">
+        {Array.from({ length: 6 }).map((_, i) => (
+          <div key={i} className="h-10 rounded-xl bg-slate-100" />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  {/* Features */}
+  <section className="py-16" id="features">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="grid md:grid-cols-4 gap-6">
+        {features.map((f) => (
+          <Card key={f.title} className="rounded-3xl">
+            <CardHeader>
+              <CardTitle className="flex items-center gap-3 text-base">
+                <f.icon className="h-5 w-5" /> {f.title}
+              </CardTitle>
+            </CardHeader>
+            <CardContent className="text-slate-600 text-sm">{f.desc}</CardContent>
+          </Card>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  {/* Son Əlavələr – portal üslubu */}
+  <section id="news" className="py-16 bg-slate-50/60">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="flex items-end justify-between gap-4">
+        <div>
+          <h2 className="text-2xl md:text-3xl font-bold">Son Əlavələr</h2>
+          <p className="text-slate-600">Xəbərlər, kurslar və məqalələr bir bölmədə.</p>
+        </div>
+        <a href="#articles" className="text-sm inline-flex items-center">Hamısına bax <ArrowRight className="h-4 w-4 ml-1" /></a>
+      </div>
+
+      <div className="mt-8 grid sm:grid-cols-2 md:grid-cols-3 gap-6">
+        {[{type:'Kurs',date:'2025-08-01',title:'Mobil Video ilə Qazanc – 199 AZN'},{type:'Xəbər',date:'2025-07-19',title:'Onlayn Təlim: Bədənin Su ilə Təmizlənməsi'},{type:'Məqalə',date:'2025-06-10',title:'Onlayn Biznesə Başlamağın 6 addımı'}].map((it)=> (
+          <Card key={it.title} className="rounded-3xl">
+            <CardContent className="pt-6 space-y-2">
+              <div className="text-xs text-slate-500">{it.type} • {it.date}</div>
+              <div className="font-semibold">{it.title}</div>
+              <Button variant="outline" className="rounded-2xl mt-2">Oxu</Button>
+            </CardContent>
+          </Card>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  {/* Courses */}
+  <section className="py-16 bg-slate-50/60" id="courses">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="flex items-end justify-between gap-4">
+        <div>
+          <h2 className="text-2xl md:text-3xl font-bold">Kurslar & Təlimlər</h2>
+          <p className="text-slate-600">Sənin məqsədinə uyğun proqramı seç.</p>
+        </div>
+        <a href="#apply" className="text-sm inline-flex items-center">Müraciət <ArrowRight className="h-4 w-4 ml-1" /></a>
+      </div>
+
+      <div className="mt-8 grid md:grid-cols-3 gap-6">
+        {courses.map((c) => (
+          <Card key={c.title} className="rounded-3xl">
+            <CardHeader>
+              <div className="flex items-center justify-between">
+                <CardTitle className="text-lg">{c.title}</CardTitle>
+                <span className="text-xs bg-indigo-600 text-white px-2 py-1 rounded-full">{c.badge}</span>
+              </div>
+            </CardHeader>
+            <CardContent className="space-y-4">
+              <p className="text-slate-600 text-sm">{c.desc}</p>
+              <ul className="space-y-2 text-sm">
+                {c.points.map((p) => (
+                  <li key={p} className="flex items-start gap-2"><CheckCircle2 className="h-4 w-4 mt-0.5" /> {p}</li>
+                ))}
+              </ul>
+              <Button className="w-full rounded-2xl mt-2">{c.cta}</Button>
+            </CardContent>
+          </Card>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  {/* Məqalələr */}
+  <section id="articles" className="py-16">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="flex items-end justify-between gap-4">
+        <div>
+          <h2 className="text-2xl md:text-3xl font-bold">Məqalələr</h2>
+          <p className="text-slate-600">Biznesiniz üçün praktik tövsiyələr.</p>
+        </div>
+      </div>
+      <div className="mt-8 grid sm:grid-cols-2 md:grid-cols-3 gap-6">
+        {[1,2,3].map((i)=> (
+          <Card key={i} className="rounded-3xl">
+            <CardContent className="pt-6 space-y-2">
+              <div className="text-xs text-slate-500">Məqalə • 2025-06-0{i}</div>
+              <div className="font-semibold">SEO olmadan ilk 100 lead necə?</div>
+              <Button variant="outline" className="rounded-2xl mt-2">Oxu</Button>
+            </CardContent>
+          </Card>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  {/* Xidmətlər */}
+  <section id="services" className="py-16 bg-slate-50/60">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="text-center">
+        <h3 className="text-2xl md:text-3xl font-bold">Biznes Xidmətləri</h3>
+        <p className="text-slate-600">Biznesin inkişafı üzrə təkliflər.</p>
+      </div>
+      <div className="mt-8 grid md:grid-cols-3 gap-6">
+        {[{t:'Konsultasiya & Mentorluq',d:'Fərdi yol xəritəsi və aylıq müşayiət.'},{t:'Landing & Funnel',d:'Yüksək dönüşümlü səhifə və e‑mail hunisi.'},{t:'Reklam İdarəetmə',d:'Meta/Google reklamları və analitika.'}].map((s)=> (
+          <Card key={s.t} className="rounded-3xl">
+            <CardHeader>
+              <CardTitle>{s.t}</CardTitle>
+            </CardHeader>
+            <CardContent className="text-slate-600 text-sm space-y-3">
+              <p>{s.d}</p>
+              <Button className="rounded-2xl">Ətraflı</Button>
+            </CardContent>
+          </Card>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  {/* Haqqımızda */}
+  <section id="about" className="py-16">
+    <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-4">
+      <h3 className="text-2xl md:text-3xl font-bold">Haqqımızda</h3>
+      <p className="text-slate-600">BRAND_NAME — onlayn biznes təlimləri və sahibkarlara yönəlik resursları bir araya gətirən platformadır. Missiyamız: Azərbaycanda rəqəmsal sahibkarlığın sürətləndirilməsi.</p>
+    </div>
+  </section>
+
+  {/* Program / Curriculum */}
+  <section className="py-16" id="program">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="grid md:grid-cols-5 gap-8 items-start">
+        <div className="md:col-span-2 space-y-3">
+          <span className="inline-flex items-center gap-2 text-xs font-medium bg-indigo-600 text-white px-3 py-1 rounded-full w-fit">
+            <GraduationCap className="h-3.5 w-3.5" /> Proqram
+          </span>
+          <h3 className="text-2xl md:text-3xl font-bold">6 həftəlik kurikulum</h3>
+          <p className="text-slate-600">Hər həftə praktik tapşırıqlar və şablonlar ilə müşayiət olunur.</p>
+        </div>
+        <div className="md:col-span-3 grid sm:grid-cols-2 gap-4">
+          {curriculum.map((it) => (
+            <Card key={it.t} className="rounded-3xl">
+              <CardHeader>
+                <CardTitle className="text-base">{it.w}</CardTitle>
+              </CardHeader>
+              <CardContent className="text-slate-600 text-sm">{it.t}</CardContent>
+            </Card>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {/* Pricing */}
+  <section className="py-16 bg-slate-50/60" id="pricing">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="text-center">
+        <h3 className="text-2xl md:text-3xl font-bold">Qiymət planları</h3>
+        <p className="text-slate-600">Sadə və şəffaf – komandalar üçün xüsusi təklif mövcuddur.</p>
+      </div>
+
+      <div className="mt-8 grid md:grid-cols-3 gap-6">
+        <Card className="rounded-3xl border-slate-200">
+          <CardHeader>
+            <CardTitle>Basic</CardTitle>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            <div className="text-3xl font-bold">149 AZN</div>
+            <ul className="text-sm text-slate-600 space-y-2">
+              <li className="flex gap-2"><CheckCircle2 className="h-4 w-4 mt-0.5"/> 6 modul video</li>
+              <li className="flex gap-2"><CheckCircle2 className="h-4 w-4 mt-0.5"/> Şablonlar</li>
+              <li className="flex gap-2"><CheckCircle2 className="h-4 w-4 mt-0.5"/> Community</li>
+            </ul>
+            <Button className="w-full rounded-2xl">Başla</Button>
+          </CardContent>
+        </Card>
+
+        <Card className="rounded-3xl border-slate-200 ring-2 ring-indigo-200">
+          <CardHeader>
+            <CardTitle>Pro (Tövsiyə)</CardTitle>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            <div className="text-3xl font-bold">349 AZN</div>
+            <ul className="text-sm text-slate-600 space-y-2">
+              <li className="flex gap-2"><CheckCircle2 className="h-4 w-4 mt-0.5"/> Hamısı Basic</li>
+              <li className="flex gap-2"><CheckCircle2 className="h-4 w-4 mt-0.5"/> Həftəlik mentor görüşü</li>
+              <li className="flex gap-2"><CheckCircle2 className="h-4 w-4 mt-0.5"/> Layihəyə feedback</li>
+            </ul>
+            <Button className="w-full rounded-2xl">Qoşul</Button>
+          </CardContent>
+        </Card>
+
+        <Card className="rounded-3xl border-slate-200">
+          <CardHeader>
+            <CardTitle>1:1 Mentorluq</CardTitle>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            <div className="text-3xl font-bold">999 AZN</div>
+            <ul className="text-sm text-slate-600 space-y-2">
+              <li className="flex gap-2"><CheckCircle2 className="h-4 w-4 mt-0.5"/> 6 görüş (60 dəq)</li>
+              <li className="flex gap-2"><CheckCircle2 className="h-4 w-4 mt-0.5"/> Fərdi yol xəritəsi</li>
+              <li className="flex gap-2"><CheckCircle2 className="h-4 w-4 mt-0.5"/> Prioritet dəstək</li>
+            </ul>
+            <Button className="w-full rounded-2xl">Rezerv et</Button>
+          </CardContent>
+        </Card>
+      </div>
+    </div>
+  </section>
+
+  {/* Testimonials */}
+  <section className="py-16" id="testimonials">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="text-center mb-8">
+        <h3 className="text-2xl md:text-3xl font-bold">Məzun rəyləri</h3>
+        <p className="text-slate-600">Real nəticələr, real bizneslər.</p>
+      </div>
+      <div className="grid md:grid-cols-3 gap-6">
+        {testimonials.map((t) => (
+          <Card key={t.name} className="rounded-3xl">
+            <CardContent className="pt-6">
+              <p className="text-slate-700">“{t.quote}”</p>
+              <div className="mt-4 text-sm text-slate-500">{t.name} • {t.role}</div>
+            </CardContent>
+          </Card>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  {/* Lead form */}
+  <section className="py-16 bg-slate-50/60" id="apply">
+    <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+      <Card className="rounded-3xl">
+        <CardHeader>
+          <CardTitle className="flex items-center gap-2"><MessageSquareText className="h-5 w-5"/> Pulsuz 15 dəq konsultasiya</CardTitle>
+        </CardHeader>
+        <CardContent>
+          <form onSubmit={handleSubmit} className="grid sm:grid-cols-3 gap-4">
+            <Input placeholder="Ad Soyad" value={name} onChange={(e)=>setName(e.target.value)} className="sm:col-span-1" required />
+            <Input placeholder="Telefon" value={phone} onChange={(e)=>setPhone(e.target.value)} className="sm:col-span-1" required />
+            <Input type="email" placeholder="E‑poçt" value={email} onChange={(e)=>setEmail(e.target.value)} className="sm:col-span-1" required />
+            <Textarea placeholder="Qısaca məqsədiniz (opsional)" className="sm:col-span-3" />
+            <Button type="submit" className="rounded-2xl sm:col-span-3">Göndər</Button>
+          </form>
+          <div className="flex items-center gap-4 mt-4 text-sm text-slate-500">
+            <a href="tel:+994PHONE_NUMBER" className="inline-flex items-center gap-2"><Phone className="h-4 w-4"/> +994 PHONE_NUMBER</a>
+            <a href="mailto:EMAIL@DOMAIN" className="inline-flex items-center gap-2"><Mail className="h-4 w-4"/> EMAIL@DOMAIN</a>
+          </div>
+        </CardContent>
+      </Card>
+    </div>
+  </section>
+
+  {/* FAQ */}
+  <section className="py-16" id="faq">
+    <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h3 className="text-2xl md:text-3xl font-bold mb-6">Tez‑tez verilən suallar</h3>
+      <Accordion type="single" collapsible className="w-full rounded-2xl">
+        {faqs.map((f, i) => (
+          <AccordionItem key={i} value={`item-${i}`}>
+            <AccordionTrigger className="text-left">{f.q}</AccordionTrigger>
+            <AccordionContent className="text-slate-600">{f.a}</AccordionContent>
+          </AccordionItem>
+        ))}
+      </Accordion>
+    </div>
+  </section>
+
+  {/* Footer */}
+  <footer className="py-10 border-t border-slate-200/80">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-3 gap-6 items-start">
+      <div className="text-sm text-slate-600 space-y-2">
+        <div>© {new Date().getFullYear()} BRAND_NAME. Bütün hüquqlar qorunur.</div>
+        <div className="text-xs">Diqqət: Bu saytdakı materiallar təhsil məqsədlidir və maliyyə məsləhəti deyil.</div>
+      </div>
+      <div className="text-sm space-y-2">
+        <div className="font-semibold">Linklər</div>
+        <div className="grid grid-cols-2 gap-2 text-slate-600">
+          <a href="#news">Xəbərlər</a>
+          <a href="#articles">Məqalələr</a>
+          <a href="#services">Xidmətlər</a>
+          <a href="#courses">Kurslar</a>
+          <a href="#about">Haqqımızda</a>
+          <a href="#apply">Əlaqə</a>
+        </div>
+      </div>
+      <div className="text-sm space-y-2">
+        <div className="font-semibold">Əlaqə</div>
+        <a href="tel:+994PHONE_NUMBER" className="block">+994 PHONE_NUMBER</a>
+        <a href="mailto:EMAIL@DOMAIN" className="block">EMAIL@DOMAIN</a>
+        <a href="https://wa.me/WHATSAPP_NUMBER" className="block">WhatsApp</a>
+      </div>
+    </div>
+  </footer>
+</div>
+
+); }
+￼Enter
